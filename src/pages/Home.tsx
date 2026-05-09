@@ -5,7 +5,7 @@ import { useAmbulance } from '../context/AmbulanceContext';
 import BodyMap from '../components/BodyMap';
 import ChatAI from '../components/ChatAI';
 import { BodyPart, Injury, RecoveryPlan } from '../types';
-import { ShieldPlus, Info, Plus, ChevronRight, Activity, Zap, Star, PhoneCall, MapPin, Truck, BarChart2 } from 'lucide-react';
+import { ShieldPlus, Info, Plus, ChevronRight, Activity, Zap, Star, PhoneCall, MapPin, Truck, BarChart2, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { db } from '../lib/firebase';
 import { collection, query, where, getDocs, orderBy, limit } from 'firebase/firestore';
@@ -155,77 +155,101 @@ const Home: React.FC<HomeProps> = ({ onStartTriage, onViewRecovery, onStartReinj
           </motion.div>
         )}
       </AnimatePresence>
-      {/* Hero Welcome */}
-      <motion.div variants={itemVariants} className="flex items-center justify-between bg-slate-900 border border-slate-800 p-6 rounded-3xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl -mr-16 -mt-16" />
-        <div className="relative">
-           <div className="flex items-center gap-2">
-             <h1 className="text-3xl font-black italic tracking-tighter uppercase text-slate-100">
-               {t('home.title.part1')} <span className="text-indigo-500">{t('home.title.part2')}</span>
-             </h1>
-           </div>
-           <p className="mono-label flex items-center gap-2 mt-1">
-             <Activity className="w-3 h-3 text-indigo-400" />
-             {profile?.displayName} • 
-             <span className={`${profile?.tier === 'pro' ? 'text-indigo-400' : 'text-slate-500'} ml-1`}>
-               {profile?.tier === 'pro' ? 'PRO Access' : 'Trial Analysis'}
-             </span>
-           </p>
-        </div>
-        <div className="relative flex -space-x-2">
-           {profile?.sports.map((sport, i) => (
-             <div key={i} className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shadow-lg" title={sport}>
-                <Star className="w-5 h-5 text-indigo-400 fill-indigo-400/20" />
-             </div>
-           ))}
+      {/* ── HERO WELCOME ── */}
+      <motion.div variants={itemVariants} className="relative overflow-hidden rounded-3xl">
+        <div className="glass-panel p-6 md:p-8 flex items-center justify-between gap-6">
+          {/* Ambient glow */}
+          <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-600/12 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none" />
+          <div className="absolute bottom-0 left-1/2 w-64 h-32 bg-violet-600/6 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="relative z-10">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="badge-live">System Active</div>
+              {profile?.tier === 'pro' && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-[10px] font-black uppercase tracking-wider text-amber-400">
+                  <span>👑</span> Pro
+                </span>
+              )}
+            </div>
+            <h1 className="hero-title text-3xl md:text-4xl text-slate-100">
+              {t('home.title.part1')} <span className="gradient-text-primary">{t('home.title.part2')}</span>
+            </h1>
+            <p className="mono-label flex items-center gap-2 mt-2">
+              <span className="text-slate-600">•</span>
+              {profile?.displayName}
+              <span className="text-indigo-400">{profile?.tier === 'pro' ? '/ PRO ACCESS' : '/ TRIAL'}</span>
+            </p>
+          </div>
+
+          <div className="relative flex-shrink-0 -space-x-2 hidden sm:flex">
+            {profile?.sports.slice(0, 3).map((sport, i) => (
+              <div key={i}
+                title={sport}
+                className="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/20 flex items-center justify-center text-base shadow-lg"
+                style={{ zIndex: 3 - i }}
+              >
+                {sport === 'Football' ? '⚽' : sport === 'Cricket' ? '🏏' : sport === 'Basketball' ? '🏀' : sport === 'Tennis' ? '🎾' : '🏅'}
+              </div>
+            ))}
+          </div>
         </div>
       </motion.div>
 
-      {/* Universal Reinjury Scanner Banner */}
+      {/* ── SCANNER BANNER ── */}
       <motion.button
         variants={itemVariants}
         onClick={onStartReinjuryScanner}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
-        className="w-full relative overflow-hidden bg-gradient-to-br from-indigo-900 to-slate-900 border border-indigo-500/30 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl shadow-indigo-900/20 group"
+        className="w-full relative overflow-hidden rounded-3xl group cursor-pointer"
       >
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-indigo-500/30 transition-all duration-500" />
-        <div className="relative text-left space-y-2">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center">
-              <Activity className="w-5 h-5 text-indigo-400" />
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/80 via-violet-900/60 to-slate-900 rounded-3xl" />
+        <div className="absolute inset-0 border border-indigo-500/20 rounded-3xl group-hover:border-indigo-500/40 transition-colors" />
+        {/* Glow blobs */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/15 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-indigo-500/25 transition-all duration-700" />
+        <div className="absolute bottom-0 left-1/3 w-48 h-48 bg-violet-500/10 rounded-full blur-3xl group-hover:bg-violet-500/20 transition-all duration-700" />
+        {/* Scan line animation */}
+        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent translate-x-full group-hover:translate-x-[-100%] transition-transform duration-1000" />
+
+        <div className="relative z-10 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 bg-indigo-500/20 rounded-xl flex items-center justify-center border border-indigo-500/20">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+              </div>
+              <span className="badge-live text-[9px]">{t('home.new_ai')}</span>
             </div>
-            <span className="px-3 py-1 bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-black uppercase tracking-widest rounded-full">{t('home.new_ai')}</span>
+            <h2 className="hero-title text-2xl md:text-3xl text-white">{t('home.scanner_title')}</h2>
+            <p className="text-indigo-200/70 font-medium text-sm max-w-lg leading-relaxed">{t('home.scanner_desc')}</p>
           </div>
-          <h2 className="text-2xl md:text-3xl font-black italic uppercase tracking-tighter text-white">{t('home.scanner_title')}</h2>
-          <p className="text-indigo-200/80 font-medium max-w-xl">{t('home.scanner_desc')}</p>
-        </div>
-        <div className="relative flex-shrink-0 w-full md:w-auto">
-          <div className="w-full md:w-auto px-8 py-4 bg-indigo-600 group-hover:bg-indigo-500 text-white rounded-2xl font-black uppercase tracking-widest transition-all flex items-center justify-center gap-3">
-            {t('home.init_scanner')} <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <div className="shrink-0 flex items-center gap-3 px-6 py-3.5 bg-indigo-600 group-hover:bg-indigo-500 text-white rounded-2xl font-black uppercase tracking-wider text-sm transition-all shadow-xl shadow-indigo-600/30">
+            {t('home.init_scanner')} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
       </motion.button>
 
-      {/* Gov Sports Intelligence Banner */}
+      {/* ── GOV INTEL MOBILE BANNER ── */}
       <motion.button
         variants={itemVariants}
         onClick={onGovDashboard}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
-        className="sm:hidden w-full relative overflow-hidden bg-gradient-to-br from-slate-900 to-indigo-950 border border-indigo-500/30 rounded-3xl p-5 flex items-center justify-between gap-4 group"
+        className="sm:hidden w-full relative overflow-hidden rounded-2xl group cursor-pointer"
       >
-        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl -mr-16 -mt-16" />
-        <div className="relative flex items-center gap-4">
-          <div className="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center border border-indigo-500/20">
-            <BarChart2 className="w-5 h-5 text-indigo-400" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 to-indigo-950/90 rounded-2xl" />
+        <div className="absolute inset-0 border border-indigo-500/15 rounded-2xl group-hover:border-indigo-500/30 transition-colors" />
+        <div className="relative z-10 p-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-indigo-500/15 rounded-xl flex items-center justify-center border border-indigo-500/15">
+              <BarChart2 className="w-4 h-4 text-indigo-400" />
+            </div>
+            <div className="text-left">
+              <p className="mono-label text-indigo-400">Government Intelligence</p>
+              <p className="text-sm font-black italic uppercase tracking-tight text-white">Live Sports Health Dashboard</p>
+            </div>
           </div>
-          <div className="text-left">
-            <p className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Government Intelligence</p>
-            <p className="text-sm font-black italic uppercase tracking-tight text-white">Live Sports Health Dashboard</p>
-          </div>
+          <ChevronRight className="w-4 h-4 text-indigo-400 group-hover:translate-x-1 transition-transform shrink-0" />
         </div>
-        <ChevronRight className="w-5 h-5 text-indigo-400 group-hover:translate-x-1 transition-transform relative" />
       </motion.button>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
